@@ -99,6 +99,24 @@ def generer_nuage_de_points_par_secteur(df_lycees, axe_x, axe_y):
     plt.show()
 
 
+def generer_histogramme_ips_par_tranche_et_secteur(lycees_region):
+    # public = lycees_region[lycees_region["secteur"] == "public"]
+    # prive = lycees_region[lycees_region["secteur"] == "privé sous contrat"]*
+
+    # q1 = lycees_region["ips_voie_gt"].quantile(0.25)
+    # median = lycees_region["ips_voie_gt"].quantile(0.5)
+    # q3 = lycees_region["ips_voie_gt"].quantile(0.75)
+
+    tranches = max(lycees_region["ips_voie_gt"]) / 4
+
+    # tranches = (q1, median, q3)
+    taux_mention_par_secteur = lycees_region.groupby("secteur")["taux_men_total"]
+
+    fig, ax = plt.subplots(layout="constrained")
+    res = ax.grouped_bar(taux_mention_par_secteur, group_spacing=tranches)
+    plt.show()
+
+
 # Lecture des fichiers
 lycees_idf = lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE")
 indicateurs_idf = lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE")
@@ -119,7 +137,7 @@ lycees_region_par_secteur = lycees_region.groupby("secteur").size()
 print("\n")
 print("De quels lycées parle t-on ?")
 print(
-    f"Les {len(lycees_region)} lycées généraux et technologiques du d'Ile de France, bac 2025 : {lycees_region_par_secteur['privé sous contrat']} privés sous contrat, {lycees_region_par_secteur['public']} publics"
+    f"Les {len(lycees_region)} lycées généraux et technologiques d'Ile de France, bac 2025 : {lycees_region_par_secteur['privé sous contrat']} privés sous contrat, {lycees_region_par_secteur['public']} publics"
 )
 
 # assert de sécurité
@@ -161,3 +179,5 @@ print(
 assert corr_ips_taux_men_region.round(2) == 0.86
 
 generer_nuage_de_points_par_secteur(lycees_region, "ips_voie_gt", "taux_men_total")
+
+# generer_histogramme_ips_par_tranche_et_secteur(lycees_region)
