@@ -67,6 +67,7 @@ def lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE"):
 
 
 lycees_idf = lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE")
+
 indicateurs_idf = lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE")
 
 lycees_indicateurs_idf = pd.merge(lycees_idf, indicateurs_idf, on="uai")
@@ -79,4 +80,14 @@ lycees_indicateur_idf_par_secteur = lycees_indicateurs_idf.groupby("secteur").si
 print("De quels lycées parle t-on ?")
 print(
     f"Les {len(lycees_indicateurs_idf)} lycées généraux et technologiques du d'Ile de France, bac 2025 : {lycees_indicateur_idf_par_secteur['privé sous contrat']} privés sous contrat, {lycees_indicateur_idf_par_secteur['public']} publics"
+)
+
+lycees_public = lycees_indicateurs_idf[lycees_indicateurs_idf["secteur"] == "public"]
+lycees_prive = lycees_indicateurs_idf[
+    lycees_indicateurs_idf["secteur"] == "privé sous contrat"
+]
+
+print("Elèves comparables ?")
+print(
+    f"IPS moyen : {lycees_prive['ips_voie_gt'].mean().round(1)} dans les lycées privés sous contrat, {lycees_public['ips_voie_gt'].mean().round(1)} dans les lycées publics"
 )
