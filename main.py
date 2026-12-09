@@ -84,9 +84,17 @@ def calcul_ips_moyen_public_prive(df_lycees):
     return ips_public_moyen, ips_prive_moyen
 
 
-def generer_nuage_de_points(series_x, series_y):
+def generer_nuage_de_points_par_secteur(df_lycees, axe_x, axe_y):
+    """Génère et affiche un nuage de points par secteur."""
+    df_lycees_pub = df_lycees[df_lycees["secteur"] == "public"]
+    df_lycees_priv = df_lycees[df_lycees["secteur"] == "privé sous contrat"]
     fig, ax = plt.subplots()
-    ax.scatter(series_x, series_y)
+
+    ax.scatter(df_lycees_pub[axe_x], df_lycees_pub[axe_y], color="blue")
+    ax.scatter(df_lycees_priv[axe_x], df_lycees_priv[axe_y], color="red")
+    ax.set_xlabel(axe_x)
+    ax.set_ylabel(axe_y)
+    ax.grid(True)
     fig.savefig("figures/nuage-ips-mentions.png")
     plt.show()
 
@@ -152,4 +160,4 @@ print(
 
 assert corr_ips_taux_men_region.round(2) == 0.86
 
-generer_nuage_de_points(lycees_region["ips_voie_gt"], lycees_region["taux_men_total"])
+generer_nuage_de_points_par_secteur(lycees_region, "ips_voie_gt", "taux_men_total")
