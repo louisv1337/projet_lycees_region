@@ -101,6 +101,8 @@ assert len(lycees_region) <= min(len(lycees_idf), len(indicateurs_idf))
 
 lycees_region_par_secteur = lycees_region.groupby("secteur").size()
 
+# Affichage du nombre de lycées
+print("\n")
 print("De quels lycées parle t-on ?")
 print(
     f"Les {len(lycees_region)} lycées généraux et technologiques du d'Ile de France, bac 2025 : {lycees_region_par_secteur['privé sous contrat']} privés sous contrat, {lycees_region_par_secteur['public']} publics"
@@ -111,6 +113,7 @@ assert len(lycees_region) == 451
 assert lycees_region_par_secteur["privé sous contrat"] == 147
 
 ips_public_moyen, ips_prive_moyen = calcul_ips_moyen_public_prive(lycees_region)
+
 
 print("\nElèves comparables ?")
 print(
@@ -129,5 +132,16 @@ stats_par_secteur = lycees_region.groupby("secteur").agg(
         "va_men_total": "mean",
     }
 )
+print("\n")
+print("Statisques moyennes par secteur :", stats_par_secteur.round(1))
 
-print(stats_par_secteur.round(1))
+corr_ips_taux_men_region = lycees_region["ips_voie_gt"].corr(
+    lycees_region["taux_men_total"]
+)
+print("\n")
+print(
+    "Coefficient de corrélation entre l'IPS et le taux de mentions :",
+    corr_ips_taux_men_region.round(2),
+)
+
+assert corr_ips_taux_men_region.round(2) == 0.86
