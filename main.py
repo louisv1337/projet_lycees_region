@@ -1,6 +1,5 @@
+import matplotlib.pyplot as plt
 import pandas as pd
-
-# import matplotlib.pyplot as plt
 
 
 def lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE"):
@@ -85,6 +84,13 @@ def calcul_ips_moyen_public_prive(df_lycees):
     return ips_public_moyen, ips_prive_moyen
 
 
+def generer_nuage_de_points(series_x, series_y):
+    fig, ax = plt.subplots()
+    ax.scatter(series_x, series_y)
+    fig.savefig("figures/nuage-ips-mentions.png")
+    plt.show()
+
+
 # Lecture des fichiers
 lycees_idf = lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE")
 indicateurs_idf = lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE")
@@ -145,3 +151,5 @@ print(
 )
 
 assert corr_ips_taux_men_region.round(2) == 0.86
+
+generer_nuage_de_points(lycees_region["ips_voie_gt"], lycees_region["taux_men_total"])
