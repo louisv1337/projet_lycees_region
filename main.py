@@ -30,7 +30,7 @@ def lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE"):
 
     mask_idf_region = indicateurs["libelle_region"] == region
     indicateurs_idf = indicateurs[mask_idf_region]
-    print("Nb lignes fichier indicateur", len(indicateurs_idf))
+
     assert len(indicateurs_idf) > 0
 
     return indicateurs_idf
@@ -69,41 +69,65 @@ def lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE"):
     mask_idf_academie = lycees["region_academique"] == academie
     lycees_idf = lycees[mask_idf_academie]
 
-    print("Nb lignes fichier IPS", len(lycees_idf))
-
     assert len(lycees_idf) > 0
 
     return lycees_idf
 
 
+def calcul_ips_moyen_public_prive(df_lycees):
+    """Retourne les taux moyen d'IPS pour le public et pour le privé."""
+    lycees_public = lycees_region[lycees_region["secteur"] == "public"]
+    lycees_prive = lycees_region[lycees_region["secteur"] == "privé sous contrat"]
+
+    ips_prive_moyen = lycees_prive["ips_voie_gt"].mean()
+    ips_public_moyen = lycees_public["ips_voie_gt"].mean()
+
+    return ips_public_moyen, ips_prive_moyen
+
+
 # Lecture des fichiers
 lycees_idf = lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE")
-
 indicateurs_idf = lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE")
 
 # Merge
 nb_lycees = max(len(lycees_idf["uai"]), len(indicateurs_idf["uai"]))
 print("Nombre de lycées avant jointure : ", nb_lycees)
-lycees_indicateurs_idf = pd.merge(lycees_idf, indicateurs_idf, on="uai")
-print("Nombre de lycées après jointure : ", len(lycees_indicateurs_idf))
+lycees_region = pd.merge(lycees_idf, indicateurs_idf, on="uai")
+print("Nombre de lycées après jointure : ", len(lycees_region))
 
 # assert post merge
-assert len(lycees_indicateurs_idf) > 0
-assert len(lycees_indicateurs_idf) <= min(len(lycees_idf), len(indicateurs_idf))
+assert len(lycees_region) > 0
+assert len(lycees_region) <= min(len(lycees_idf), len(indicateurs_idf))
 
-lycees_indicateur_idf_par_secteur = lycees_indicateurs_idf.groupby("secteur").size()
+lycees_region_par_secteur = lycees_region.groupby("secteur").size()
 
 print("De quels lycées parle t-on ?")
 print(
-    f"Les {len(lycees_indicateurs_idf)} lycées généraux et technologiques du d'Ile de France, bac 2025 : {lycees_indicateur_idf_par_secteur['privé sous contrat']} privés sous contrat, {lycees_indicateur_idf_par_secteur['public']} publics"
+    f"Les {len(lycees_region)} lycées généraux et technologiques du d'Ile de France, bac 2025 : {lycees_region_par_secteur['privé sous contrat']} privés sous contrat, {lycees_region_par_secteur['public']} publics"
 )
 
-lycees_public = lycees_indicateurs_idf[lycees_indicateurs_idf["secteur"] == "public"]
-lycees_prive = lycees_indicateurs_idf[
-    lycees_indicateurs_idf["secteur"] == "privé sous contrat"
-]
+# assert de sécurité
+assert len(lycees_region) == 451
+assert lycees_region_par_secteur["privé sous contrat"] == 147
+
+ips_public_moyen, ips_prive_moyen = calcul_ips_moyen_public_prive(lycees_region)
 
 print("\nElèves comparables ?")
 print(
-    f"IPS moyen : {lycees_prive['ips_voie_gt'].mean().round(1)} dans les lycées privés sous contrat, {lycees_public['ips_voie_gt'].mean().round(1)} dans les lycées publics"
+    f"IPS moyen : {ips_prive_moyen.round(1)} dans les lycées privés sous contrat, {ips_public_moyen.round(1)} dans les lycées publics"
 )
+
+# assert de sécurité
+assert ips_prive_moyen.round(1) == 143.5
+assert ips_public_moyen.round(1) == 113.7
+
+stats_par_secteur = lycees_region.groupby("secteur").agg(
+    {
+        "uai": "size",
+        "taux_men_total": "mean",
+        "ips_voie_gt": "mean",
+        "va_men_total": "mean",
+    }
+)
+
+print(stats_par_secteur.round(1))
