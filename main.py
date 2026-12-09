@@ -27,12 +27,12 @@ def lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE"):
         f"\nFichier 'fr-en-indicateurs-de-resultat-des-lycees-gt_v2' nombre de valeurs manquantes pour chaque colonne :\n{indicateurs.isna().sum().to_string()}\n"
     )
     indicateurs = indicateurs.dropna(subset=["taux_men_total", "va_men_total"])
-    # print(len(indicateurs))
+
     mask_idf_region = indicateurs["libelle_region"] == region
     indicateurs_idf = indicateurs[mask_idf_region]
+    print("Nb lignes fichier indicateur", len(indicateurs_idf))
     assert len(indicateurs_idf) > 0
-    # print("Nb lycees région")
-    # print((indicateurs["libelle_region"] == "ILE-DE-FRANCE").sum())
+
     return indicateurs_idf
 
 
@@ -60,26 +60,36 @@ def lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE"):
 
     mask_annee = lycees["rentree_scolaire"] == periode
     lycees = lycees[mask_annee]
-    # print(len(lycees))
+
     print(
         f"\nFichier 'fr-en-ips-lycees-ap2023' nombre de valeurs manquantes pour chaque colonne :\n{lycees.isna().sum().to_string()}\n"
     )
     lycees = lycees.dropna(subset=["ips_voie_gt"])
-    # print(len(lycees))
+
     mask_idf_academie = lycees["region_academique"] == academie
     lycees_idf = lycees[mask_idf_academie]
+
+    print("Nb lignes fichier IPS", len(lycees_idf))
+
     assert len(lycees_idf) > 0
+
     return lycees_idf
 
 
+# Lecture des fichiers
 lycees_idf = lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE")
 
 indicateurs_idf = lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE")
 
+# Merge
+nb_lycees = max(len(lycees_idf["uai"]), len(indicateurs_idf["uai"]))
+print("Nombre de lycées avant jointure : ", nb_lycees)
 lycees_indicateurs_idf = pd.merge(lycees_idf, indicateurs_idf, on="uai")
+print("Nombre de lycées après jointure : ", len(lycees_indicateurs_idf))
 
+# assert post merge
 assert len(lycees_indicateurs_idf) > 0
-assert len(lycees_indicateurs_idf) <= max(len(lycees_idf), len(indicateurs_idf))
+assert len(lycees_indicateurs_idf) <= min(len(lycees_idf), len(indicateurs_idf))
 
 lycees_indicateur_idf_par_secteur = lycees_indicateurs_idf.groupby("secteur").size()
 
@@ -93,7 +103,7 @@ lycees_prive = lycees_indicateurs_idf[
     lycees_indicateurs_idf["secteur"] == "privé sous contrat"
 ]
 
-print("Elèves comparables ?")
+print("\nElèves comparables ?")
 print(
     f"IPS moyen : {lycees_prive['ips_voie_gt'].mean().round(1)} dans les lycées privés sous contrat, {lycees_public['ips_voie_gt'].mean().round(1)} dans les lycées publics"
 )
