@@ -23,6 +23,9 @@ def lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE"):
     mask_annee = indicateurs["annee"] == annee
     indicateurs = indicateurs[mask_annee]
     # print(len(indicateurs))
+    print(
+        f"\nFichier 'fr-en-indicateurs-de-resultat-des-lycees-gt_v2' nombre de valeurs manquantes pour chaque colonne :\n{indicateurs.isna().sum().to_string()}\n"
+    )
     indicateurs = indicateurs.dropna(subset=["taux_men_total", "va_men_total"])
     # print(len(indicateurs))
     mask_idf_region = indicateurs["libelle_region"] == region
@@ -58,6 +61,9 @@ def lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE"):
     mask_annee = lycees["rentree_scolaire"] == periode
     lycees = lycees[mask_annee]
     # print(len(lycees))
+    print(
+        f"\nFichier 'fr-en-ips-lycees-ap2023' nombre de valeurs manquantes pour chaque colonne :\n{lycees.isna().sum().to_string()}\n"
+    )
     lycees = lycees.dropna(subset=["ips_voie_gt"])
     # print(len(lycees))
     mask_idf_academie = lycees["region_academique"] == academie
