@@ -49,3 +49,14 @@ Le projet génère deux graphiques qui seront exportés dans `figures/`. <br/>
 
 
 ## Résultats
+En Ile de France, pour le bac de 2025, l'analyse est faite sur :<br/>
+- 451 lycées généraux et technologiques du d'Ile de France<br/>
+    147 privés sous contrat<br/>
+    304 publics
+
+En dessous de **100 IPS**, les lycées publics sont uniquement représentés. Un équilibre du nombre entre les lycées privé/public se fait dans la tranche d'IPS **120/140** puis à partir de **140 IPS**, il y a une proportion plus elevé de lycées privés sous contrat par rapport aux lycées public.
+
+Le coefficient de corrélation entre l'IPS et le taux de mentions est de **0.86**, plus l'IPS moyen augmente plus le taux de mention moyen augmente.
+
+Le taux de mention moyen des lycées privé sous contrat est de **81.6%** pour un IPS moyen de **143,5**.
+Le taux de mention moyen des lycées publics est de **51.6%** pour un IPS moyen de **113,7**.
