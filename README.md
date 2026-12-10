@@ -61,4 +61,4 @@ Le coefficient de corrélation entre l'IPS et le taux de mentions est de **0,86*
 Le taux de mention moyen des lycées privés sous contrat est de **81,6%** pour un IPS moyen de **143,5** contre
  **51,6%** dans le public pour un IPS moyen de **113,7**. Cet écart se réduit lorsque la valeur des tranches d'IPS augmente.
 
- 
+La valeur ajoutée moyenne est positive pour les lycées privés (**1,8**), et négative pour le public (**-2,7**)
