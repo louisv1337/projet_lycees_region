@@ -5,7 +5,7 @@ Dans la région d'**Ile de France**, sur la période scolaire se terminant en **
 
 **De quels lycées parle-t-on ?**
 
-Les 451 lycées généraux et technologiques du d'Ile de France, bac 2025 : 147 privés sous contrat, 304 publics
+Les 451 lycées généraux et technologiques d'Ile de France, bac 2025 : 147 privés sous contrat, 304 publics
 
 **Definition de "faire mieux" ?**
 
@@ -50,13 +50,15 @@ Le projet génère deux graphiques qui seront exportés dans `figures/`. <br/>
 
 ## Résultats
 En Ile de France, pour le bac de 2025, l'analyse est faite sur :<br/>
-- 451 lycées généraux et technologiques du d'Ile de France<br/>
+- 451 lycées généraux et technologiques d'Ile de France<br/>
     147 privés sous contrat<br/>
     304 publics
 
-En dessous de **100 IPS**, les lycées publics sont uniquement représentés. Un équilibre du nombre entre les lycées privé/public se fait dans la tranche d'IPS **120/140** puis à partir de **140 IPS**, il y a une proportion plus elevé de lycées privés sous contrat par rapport aux lycées public.
+En dessous de **100 IPS**, les lycées publics sont uniquement représentés. Puis les lycées publics sont majoritaires jusqu'à la tranche 120/140 IPS. A partir de **140 IPS**, il y a un nombre plus elevé de lycées privés sous contrat par rapport aux lycées public.
 
-Le coefficient de corrélation entre l'IPS et le taux de mentions est de **0.86**, plus l'IPS moyen augmente plus le taux de mention moyen augmente.
+Le coefficient de corrélation entre l'IPS et le taux de mentions est de **0,86**, lorsque l'IPS moyen augmente, le taux de mention moyen augmente également.
 
-Le taux de mention moyen des lycées privé sous contrat est de **81.6%** pour un IPS moyen de **143,5**.
-Le taux de mention moyen des lycées publics est de **51.6%** pour un IPS moyen de **113,7**.
+Le taux de mention moyen des lycées privés sous contrat est de **81,6%** pour un IPS moyen de **143,5** contre
+ **51,6%** dans le public pour un IPS moyen de **113,7**. Cet écart se réduit lorsque la valeur des tranches d'IPS augmente.
+
+ 
