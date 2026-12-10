@@ -100,7 +100,7 @@ def generer_nuage_de_points_par_secteur(df_lycees):
 
     plt.xlabel("IPS de la voie générale et technologique")
     plt.ylabel("Taux de mentions, en %")
-    plt.title("IPS et taux de mentions des lycées")
+    plt.title("IPS et taux de mentions des lycées d'IDF, bac 2025")
     plt.grid(True)
     plt.legend()
     plt.savefig("figures/nuage-ips-mentions.png")
