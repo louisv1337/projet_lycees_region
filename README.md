@@ -23,7 +23,7 @@ Les données sont à copier dans le dossier `/data`.
 
 - `data/fr-en-indicateurs-de-resultat-des-lycees-gt_v2.csv` contient plusieurs indicateurs comme le taux de réussite et de mention pour chaque lycée français, source (DEPP, data.education.gouv.fr), licence (Licence Ouverte 2.0).
 
-- `data/fr-en-ips-lycees-ap2023.csv` contient les données IPS pour les lycées français,source (DEPP, data.education.gouv.fr), licence (Licence Ouverte 2.0). 
+- `data/fr-en-ips-lycees-ap2023.csv` contient les données IPS pour les lycées français,source (DEPP, data.education.gouv.fr), licence (Licence Ouverte 2.0).
 
 Pour les lycées d'Ile de France, en 2025, nombre de valeurs manquantes pour :<br/>
 `ips_voie_gt` : 1148
@@ -50,9 +50,11 @@ Le projet génère deux graphiques qui seront exportés dans `figures/`. <br/>
 
 ## Résultats
 En Ile de France, pour le bac de 2025, l'analyse est faite sur :<br/>
-- 451 lycées généraux et technologiques d'Ile de France<br/>
+- 451* lycées généraux et technologiques d'Ile de France<br/>
     147 privés sous contrat<br/>
     304 publics
+
+*Exclusion des lycées sans IPS, taux de mention ou de valeur ajoutée
 
 En dessous de **100 IPS**, les lycées publics sont uniquement représentés. Puis les lycées publics sont majoritaires jusqu'à la tranche 120/140 IPS. A partir de **140 IPS**, il y a un nombre plus elevé de lycées privés sous contrat par rapport aux lycées public.
 
