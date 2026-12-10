@@ -107,21 +107,27 @@ def generer_nuage_de_points_par_secteur(df_lycees):
     plt.show()
 
 
-def generer_histogramme_ips_par_tranche_et_secteur(lycees_region):
-    # public = lycees_region[lycees_region["secteur"] == "public"]
-    # prive = lycees_region[lycees_region["secteur"] == "privé sous contrat"]*
+def generer_histogramme_ips_par_tranche_et_secteur(df_lycees):
+    """Génère l'histogramme des mentions par tranche d'IPS et par secteur."""
+    # 2. Taux de mentions moyen par tranche d'IPS et par secteur
+    couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
+    bornes = [0, 100, 120, 140, 160, 200]
+    noms = ["moins de 100", "110 à 125", "125 à 140", "140 à 160", "plus de 160"]
+    df_lycees["tranche"] = pd.cut(df_lycees["ips_voie_gt"], bins=bornes, labels=noms)
 
-    # q1 = lycees_region["ips_voie_gt"].quantile(0.25)
-    # median = lycees_region["ips_voie_gt"].quantile(0.5)
-    # q3 = lycees_region["ips_voie_gt"].quantile(0.75)
+    moyennes = df_lycees.groupby(["tranche", "secteur"], observed=False)[
+        "taux_men_total"
+    ].mean()
+    tableau = moyennes.unstack()
+    print(tableau.round(1))
+    print(df_lycees.groupby(["tranche", "secteur"], observed=False).size().unstack())
 
-    tranches = max(lycees_region["ips_voie_gt"]) / 4
-
-    # tranches = (q1, median, q3)
-    taux_mention_par_secteur = lycees_region.groupby("secteur")["taux_men_total"]
-
-    fig, ax = plt.subplots(layout="constrained")
-    res = ax.grouped_bar(taux_mention_par_secteur, group_spacing=tranches)
+    tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
+    plt.xlabel("Tranche d'IPS")
+    plt.ylabel("Taux de mentions moyen, en %")
+    plt.title("Taux de mentions moyen par tranche d'IPS")
+    plt.xticks(rotation=0)
+    plt.savefig("figures/tranches-ips.png")
     plt.show()
 
 
@@ -188,4 +194,4 @@ assert corr_ips_taux_men_region.round(2) == 0.86
 
 generer_nuage_de_points_par_secteur(lycees_region)
 
-# generer_histogramme_ips_par_tranche_et_secteur(lycees_region)
+generer_histogramme_ips_par_tranche_et_secteur(lycees_region)
