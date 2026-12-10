@@ -49,18 +49,23 @@ Le projet génère deux graphiques qui seront exportés dans `figures/`. <br/>
 
 
 ## Résultats
-En Ile de France, pour le bac de 2025, l'analyse est faite sur :<br/>
-- 451* lycées généraux et technologiques d'Ile de France<br/>
-    147 privés sous contrat<br/>
-    304 publics
+En Ile de France, pour le bac de 2025, l'analyse est faite sur **451*** lycées généraux et technologiques d'Ile de France :<br/>
+
+| secteur            | Nombre |
+|:-------------------|-------:|
+| privé sous contrat |    147 |
+| public             |    304 |
 
 *Exclusion des lycées sans IPS, taux de mention ou de valeur ajoutée
 
-En dessous de **100 IPS**, les lycées publics sont uniquement représentés. Puis les lycées publics sont majoritaires jusqu'à la tranche 120/140 IPS. A partir de **140 IPS**, il y a un nombre plus elevé de lycées privés sous contrat par rapport aux lycées public.
+En dessous de **100 IPS**, les lycées publics sont uniquement représentés. Les lycées publics sont majoritaires en nombre jusqu'à la tranche 120/140 IPS incluse. A partir de la tranche **140 IPS**, il y a un nombre plus elevé de lycées privés sous contrat par rapport aux lycées publics :<br/>
+ ![nuage_ips_taux_men](figures/nuage-ips-mentions.png)
+
 
 Le coefficient de corrélation entre l'IPS et le taux de mentions est de **0,86**, lorsque l'IPS moyen augmente, le taux de mention moyen augmente également.
 
 Le taux de mention moyen des lycées privés sous contrat est de **81,6%** pour un IPS moyen de **143,5** contre
- **51,6%** dans le public pour un IPS moyen de **113,7**. Cet écart se réduit lorsque la valeur des tranches d'IPS augmente.
+ **51,6%** dans le public pour un IPS moyen de **113,7**. Cet écart se réduit lorsque la valeur des tranches d'IPS augmente :<br/>
+ ![tranche_ips](figures/tranches-ips.png)
 
 La valeur ajoutée moyenne est positive pour les lycées privés (**1,8**), et négative pour le public (**-2,7**)

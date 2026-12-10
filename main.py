@@ -198,13 +198,8 @@ assert len(lycees_region) > 0
 assert len(lycees_region) <= min(len(lycees_idf), len(indicateurs_idf))
 
 lycees_region_par_secteur = lycees_region.groupby("secteur").size()
+print(lycees_region_par_secteur.to_markdown())
 
-# Affichage du nombre de lycées
-print("\n")
-print("De quels lycées parle t-on ?")
-print(
-    f"Les {len(lycees_region)} lycées généraux et technologiques d'Ile de France, bac 2025 : {lycees_region_par_secteur['privé sous contrat']} privés sous contrat, {lycees_region_par_secteur['public']} publics"
-)
 
 # assert de sécurité
 # assert len(lycees_region) == 451
@@ -231,7 +226,7 @@ stats_par_secteur = lycees_region.groupby("secteur").agg(
     }
 )
 print("\n")
-print("Statisques moyennes par secteur :", stats_par_secteur.round(1))
+print("Statisques moyennes par secteur :", stats_par_secteur.round(1).to_markdown())
 
 corr_ips_taux_men_region = lycees_region["ips_voie_gt"].corr(
     lycees_region["taux_men_total"]
