@@ -95,6 +95,9 @@ def generer_nuage_de_points_par_secteur(df_lycees, axe_x, axe_y):
     ax.set_xlabel(axe_x)
     ax.set_ylabel(axe_y)
     ax.grid(True)
+    ax.set_title(
+        f"Nuage des {len(df_lycees)} lycées d'IDF : {axe_x} et {axe_y}, couleur par secteur"
+    )
     fig.savefig("figures/nuage-ips-mentions.png")
     plt.show()
 

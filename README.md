@@ -9,7 +9,7 @@ Les 451 lycées généraux et technologiques du d'Ile de France, bac 2025 : 147 
 
 **Definition de "faire mieux" ?**
 
-Taux de mention entre les lycées pu valeur ajoutée (écart entre le résultat observé et le résultat attendu compte tenu des élèves accueillis)
+Taux de mention entre les lycées et valeur ajoutée (écart entre le résultat observé et le résultat attendu compte tenu des élèves accueillis)
 
 **Elèves comparables ?**
 
