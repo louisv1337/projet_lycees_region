@@ -84,21 +84,26 @@ def calcul_ips_moyen_public_prive(df_lycees):
     return ips_public_moyen, ips_prive_moyen
 
 
-def generer_nuage_de_points_par_secteur(df_lycees, axe_x, axe_y):
+def generer_nuage_de_points_par_secteur(df_lycees):
     """Génère et affiche un nuage de points par secteur."""
-    df_lycees_pub = df_lycees[df_lycees["secteur"] == "public"]
-    df_lycees_priv = df_lycees[df_lycees["secteur"] == "privé sous contrat"]
-    fig, ax = plt.subplots()
 
-    ax.scatter(df_lycees_pub[axe_x], df_lycees_pub[axe_y], color="blue")
-    ax.scatter(df_lycees_priv[axe_x], df_lycees_priv[axe_y], color="red")
-    ax.set_xlabel(axe_x)
-    ax.set_ylabel(axe_y)
-    ax.grid(True)
-    ax.set_title(
-        f"Nuage des {len(df_lycees)} lycées d'IDF : {axe_x} et {axe_y}, couleur par secteur"
-    )
-    fig.savefig("figures/nuage-ips-mentions.png")
+    couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
+
+    for secteur in ["public", "privé sous contrat"]:
+        groupe = df_lycees[df_lycees["secteur"] == secteur]
+        plt.scatter(
+            groupe["ips_voie_gt"],
+            groupe["taux_men_total"],
+            label=secteur,
+            color=couleurs[secteur],
+        )
+
+    plt.xlabel("IPS de la voie générale et technologique")
+    plt.ylabel("Taux de mentions, en %")
+    plt.title("IPS et taux de mentions des lycées")
+    plt.grid(True)
+    plt.legend()
+    plt.savefig("figures/nuage-ips-mentions.png")
     plt.show()
 
 
@@ -181,6 +186,6 @@ print(
 
 assert corr_ips_taux_men_region.round(2) == 0.86
 
-generer_nuage_de_points_par_secteur(lycees_region, "ips_voie_gt", "taux_men_total")
+generer_nuage_de_points_par_secteur(lycees_region)
 
 # generer_histogramme_ips_par_tranche_et_secteur(lycees_region)
