@@ -100,7 +100,7 @@ def generer_nuage_de_points_par_secteur(df_lycees):
 
     plt.xlabel("IPS de la voie générale et technologique")
     plt.ylabel("Taux de mentions, en %")
-    plt.title("IPS et taux de mentions des lycées d'IDF, bac 2025")
+    plt.title("IPS et taux de mentions des lycées d'IDF, bac 2025 (source : DEPP)")
     plt.grid(True)
     plt.legend()
     plt.savefig("figures/nuage-ips-mentions.png")
@@ -125,7 +125,7 @@ def generer_histogramme_ips_par_tranche_et_secteur(df_lycees):
     tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
     plt.xlabel("Tranche d'IPS")
     plt.ylabel("Taux de mentions moyen, en %")
-    plt.title("Taux de mentions moyen par tranche d'IPS")
+    plt.title("Taux de mentions moyen par tranche d'IPS (source : DEPP)")
     plt.xticks(rotation=0)
     plt.savefig("figures/tranches-ips.png")
     plt.show()
