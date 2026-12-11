@@ -22,13 +22,14 @@ def lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE"):
     mask_annee = indicateurs["annee"] == annee
     indicateurs = indicateurs[mask_annee]
     # print(len(indicateurs))
-    print(
-        f"\nFichier 'fr-en-indicateurs-de-resultat-des-lycees-gt_v2' nombre de valeurs manquantes pour chaque colonne :\n{indicateurs.isna().sum().to_string()}\n"
-    )
-    indicateurs = indicateurs.dropna(subset=["taux_men_total", "va_men_total"])
 
     mask_idf_region = indicateurs["libelle_region"] == region
     indicateurs_idf = indicateurs[mask_idf_region]
+
+    print(
+        f"\nFichier 'fr-en-indicateurs-de-resultat-des-lycees-gt_v2' nombre de valeurs manquantes pour chaque colonne :\n{indicateurs.isna().sum().to_markdown()}\n"
+    )
+    indicateurs = indicateurs.dropna(subset=["taux_men_total", "va_men_total"])
 
     assert len(indicateurs_idf) > 0
 
@@ -60,13 +61,13 @@ def lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE"):
     mask_annee = lycees["rentree_scolaire"] == periode
     lycees = lycees[mask_annee]
 
-    print(
-        f"\nFichier 'fr-en-ips-lycees-ap2023' nombre de valeurs manquantes pour chaque colonne :\n{lycees.isna().sum().to_string()}\n"
-    )
-    lycees = lycees.dropna(subset=["ips_voie_gt"])
-
     mask_idf_academie = lycees["region_academique"] == academie
     lycees_idf = lycees[mask_idf_academie]
+
+    print(
+        f"\nFichier 'fr-en-ips-lycees-ap2023' nombre de valeurs manquantes pour chaque colonne :\n{lycees.isna().sum().to_markdown()}\n"
+    )
+    lycees = lycees.dropna(subset=["ips_voie_gt"])
 
     assert len(lycees_idf) > 0
 
@@ -111,8 +112,8 @@ def generer_histogramme_ips_par_tranche_et_secteur(df_lycees):
     """Génère l'histogramme des mentions par tranche d'IPS et par secteur."""
     # 2. Taux de mentions moyen par tranche d'IPS et par secteur
     couleurs = {"public": "tab:blue", "privé sous contrat": "tab:orange"}
-    bornes = [0, 100, 120, 140, 160, 200]
-    noms = ["moins de 100", "110 à 125", "125 à 140", "140 à 160", "plus de 160"]
+    bornes = [0, 100, 120, 140, 200]
+    noms = ["moins de 100", "110 à 125", "125 à 140", "plus de 140"]
     df_lycees["tranche"] = pd.cut(df_lycees["ips_voie_gt"], bins=bornes, labels=noms)
 
     moyennes = df_lycees.groupby(["tranche", "secteur"], observed=False)[

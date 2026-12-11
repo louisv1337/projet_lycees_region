@@ -25,10 +25,31 @@ Les données sont à copier dans le dossier `/data`.
 
 - `data/fr-en-ips-lycees-ap2023.csv` contient les données IPS pour les lycées français,source (DEPP, data.education.gouv.fr), licence (Licence Ouverte 2.0).
 
-Pour les lycées d'Ile de France, en 2025, nombre de valeurs manquantes pour :<br/>
-`ips_voie_gt` : 1148<br/>
-`taux_men_total` : 0<br/>
-`va_men_total` : 139<br/>
+Fichier 'fr-en-indicateurs-de-resultat-des-lycees-gt_v2' nombre de valeurs manquantes pour chaque colonne :<br/>
+|                |   0 |
+|:---------------|----:|
+| annee          |   0 |
+| uai            |   0 |
+| code_region    |   0 |
+| libelle_region |   0 |
+| taux_men_total |   0 |
+| va_men_total   | 139 |
+
+Fichier 'fr-en-ips-lycees-ap2023' nombre de valeurs manquantes pour chaque colonne :<br/>
+|                     |    0 |
+|:--------------------|-----:|
+| rentree_scolaire    |    0 |
+| code_region         |    0 |
+| code_region_insee   |    0 |
+| region_academique   |    0 |
+| code_academie       |    0 |
+| academie            |    0 |
+| code_du_departement |    0 |
+| departement         |    0 |
+| uai                 |    0 |
+| secteur             |    0 |
+| type_de_lycee       |    0 |
+| ips_voie_gt         | 1148 |
 
 ## Installer    
 Avec uv :
