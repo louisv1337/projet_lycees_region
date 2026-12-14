@@ -101,9 +101,10 @@ def generer_nuage_de_points_par_secteur(df_lycees):
 
     plt.xlabel("IPS de la voie générale et technologique")
     plt.ylabel("Taux de mentions, en %")
-    plt.title("IPS et taux de mentions des lycées d'IDF, bac 2025 (source : DEPP)")
+    plt.title("IPS et taux de mentions des lycées d'IDF, bac 2025")
     plt.grid(True)
     plt.legend()
+    plt.figtext(0.01, 0.01, "Source : DEPP, bac 2025 et IPS 2024-2025", fontsize=8)
     plt.savefig("figures/nuage-ips-mentions.png")
     plt.show()
 
@@ -178,8 +179,9 @@ def generer_histogramme_ips_par_tranche_et_secteur(df_lycees):
 
     plt.xlabel("Tranche d'IPS")
     plt.ylabel("Taux de mentions moyen, en %")
-    plt.title("Taux de mentions moyen par tranche d'IPS (source : DEPP)")
+    plt.title("Taux de mentions moyen par tranche d'IPS")
     plt.xticks(rotation=0)
+    plt.figtext(0.01, 0.01, "Source : DEPP, bac 2025 et IPS 2024-2025", fontsize=8)
     plt.savefig("figures/tranches-ips.png")
     plt.show()
 
