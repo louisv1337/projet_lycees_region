@@ -27,9 +27,9 @@ def lire_csv_indicateurs(annee=2025, region="ILE-DE-FRANCE"):
     indicateurs_idf = indicateurs[mask_idf_region]
 
     print(
-        f"\nFichier 'fr-en-indicateurs-de-resultat-des-lycees-gt_v2' nombre de valeurs manquantes pour chaque colonne :\n{indicateurs.isna().sum().to_markdown()}\n"
+        f"\nFichier 'fr-en-indicateurs-de-resultat-des-lycees-gt_v2' nombre de valeurs manquantes pour chaque colonne :\n{indicateurs_idf.isna().sum().to_markdown()}\n"
     )
-    indicateurs = indicateurs.dropna(subset=["taux_men_total", "va_men_total"])
+    indicateurs_idf = indicateurs_idf.dropna(subset=["taux_men_total", "va_men_total"])
 
     assert len(indicateurs_idf) > 0
 
@@ -65,9 +65,9 @@ def lire_csv_lycees_ips(periode="2024-2025", academie="ILE-DE-FRANCE"):
     lycees_idf = lycees[mask_idf_academie]
 
     print(
-        f"\nFichier 'fr-en-ips-lycees-ap2023' nombre de valeurs manquantes pour chaque colonne :\n{lycees.isna().sum().to_markdown()}\n"
+        f"\nFichier 'fr-en-ips-lycees-ap2023' nombre de valeurs manquantes pour chaque colonne :\n{lycees_idf.isna().sum().to_markdown()}\n"
     )
-    lycees = lycees.dropna(subset=["ips_voie_gt"])
+    lycees_idf = lycees_idf.dropna(subset=["ips_voie_gt"])
 
     assert len(lycees_idf) > 0
 
